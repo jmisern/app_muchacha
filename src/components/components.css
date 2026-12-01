@@ -1,0 +1,180 @@
+/* src/components/NewsletterForm.css */
+.newsletter-form {
+  background: linear-gradient(135deg, #f5e6ff 0%, #fde9d4 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-form__deco {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.newsletter-form__titulo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-violeta-oscuro);
+  margin: 0 0 0.5rem;
+}
+
+.newsletter-form__desc {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem;
+}
+
+.newsletter-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.newsletter-form__input {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid rgba(139, 47, 201, 0.2);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.8);
+  transition: border-color 0.2s;
+  font-family: var(--font-body);
+}
+
+.newsletter-form__input:focus {
+  outline: none;
+  border-color: var(--color-violeta);
+}
+
+.newsletter-form__btn {
+  background: linear-gradient(135deg, var(--color-violeta), var(--color-naranja));
+  color: #fff;
+  border: none;
+  padding: 0.85rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  font-family: var(--font-body);
+}
+
+.newsletter-form__btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.newsletter-form__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.newsletter-form__privacidad {
+  font-size: 0.75rem;
+  color: #999;
+  margin: 0;
+}
+
+.newsletter-form__success {
+  background: rgba(255,255,255,0.8);
+  border-radius: 12px;
+  padding: 1.25rem;
+  color: #2d7a2d;
+  font-weight: 500;
+}
+
+.newsletter-form__error {
+  color: #c53030;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ─── SearchBar ─────────────────────────────────────────────────────────── */
+/* src/components/SearchBar.css */
+.search-bar {
+  display: flex;
+  align-items: stretch;
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(139, 47, 201, 0.15);
+  max-width: 600px;
+  width: 100%;
+}
+
+.search-bar--compact {
+  max-width: 360px;
+  box-shadow: none;
+  border: 2px solid #e8d5f7;
+}
+
+.search-bar__input {
+  flex: 1;
+  padding: 0.85rem 1.5rem;
+  border: none;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  background: #fff;
+  color: var(--color-texto);
+}
+
+.search-bar__input:focus { outline: none; }
+.search-bar--compact .search-bar__input { padding: 0.6rem 1rem; font-size: 0.9rem; }
+
+.search-bar__btn {
+  background: var(--color-violeta);
+  color: #fff;
+  border: none;
+  padding: 0 1.5rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-bar__btn:hover { background: var(--color-violeta-oscuro); }
+.search-bar--compact .search-bar__btn { padding: 0 1rem; }
+
+/* ─── SocialShare ───────────────────────────────────────────────────────── */
+/* src/components/SocialShare.css */
+.social-share {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.social-share__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #777;
+}
+
+.social-share__btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.social-share__btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--red-color, #ccc);
+  background: transparent;
+  color: var(--red-color, #555);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  font-weight: 700;
+}
+
+.social-share__btn:hover {
+  background: var(--red-color, #555);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.social-share__btn--copy {
+  --red-color: var(--color-violeta);
+}

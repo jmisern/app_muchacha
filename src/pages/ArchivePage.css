@@ -1,0 +1,80 @@
+/* src/pages/ArchivePage.css */
+.archive-page {
+  padding: 2.5rem 1rem 4rem;
+}
+
+.archive-loading {
+  padding: 3rem 0;
+  color: #999;
+  text-align: center;
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+.archive-header {
+  margin-bottom: 2.5rem;
+}
+
+.archive-header__titulo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-violeta-oscuro);
+  margin: 0 0 0.5rem;
+}
+
+.archive-header__desc {
+  color: #777;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ─── Grid ─────────────────────────────────────────────────── */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+/* ─── Card ─────────────────────────────────────────────────── */
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #faf5ff, #fde9d4);
+  border-radius: 14px;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.archive-card:hover {
+  border-color: var(--color-naranja);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.15);
+}
+
+.archive-card__nombre {
+  font-weight: 700;
+  color: var(--color-violeta-oscuro);
+  font-size: 0.95rem;
+}
+
+.archive-card__total {
+  font-size: 0.8rem;
+  color: var(--color-naranja);
+  font-weight: 500;
+}
+
+/* ─── Empty ────────────────────────────────────────────────── */
+.archive-empty {
+  color: #999;
+  text-align: center;
+  padding: 3rem 0;
+  font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+  .archive-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

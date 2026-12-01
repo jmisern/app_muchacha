@@ -1,0 +1,11 @@
+/* src/pages/Home.css */
+.home-page {
+  padding-bottom: 4rem;
+}
+
+.home-search {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  
+}

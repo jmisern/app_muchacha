@@ -1,0 +1,128 @@
+/* src/components/layout/Footer.css */
+.site-footer {
+  background: var(--color-violeta-oscuro);
+  color: rgba(255,255,255,.85);
+  margin-top: 5rem;
+}
+
+.footer-newsletter {
+  padding: 3rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding: 3rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+/* Brand */
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,.65);
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.footer-contacto {
+  font-style: normal;
+  margin-bottom: 1.5rem;
+}
+
+.footer-contacto a {
+  color: var(--color-naranja-claro);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-contacto a:hover { text-decoration: underline; }
+
+.footer-redes {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.footer-red {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.25);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.footer-red:hover {
+  border-color: var(--color-naranja-claro);
+  background: var(--color-naranja);
+  transform: translateY(-2px);
+}
+
+/* Nav */
+.footer-nav__titulo {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-naranja-claro);
+  margin: 0 0 1rem;
+}
+
+.footer-nav__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-nav__link {
+  color: rgba(255,255,255,.7);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-nav__link:hover { color: #fff; }
+
+/* Bottom */
+.footer-bottom {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footer-bottom__amor {
+  color: rgba(255,255,255,.35);
+  font-style: italic;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1rem;
+  }
+}

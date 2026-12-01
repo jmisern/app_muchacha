@@ -1,0 +1,165 @@
+/* src/styles/global.css */
+
+/* ─── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ─── Variables / Tokens de diseño ─────────────────────────────────────────── */
+:root {
+  /* Paleta Muchacha: violetas + naranjas + blanco */
+  --color-violeta:        #8B2FC9;
+  --color-violeta-oscuro: #5A1D85;
+  --color-violeta-claro:  #E8D5F7;
+  --color-naranja:        #F97316;
+  --color-naranja-claro:  #FDBA74;
+  --color-naranja-fondo:  #FDE9D4;
+  --color-blanco:         #FFFFFF;
+  --color-fondo:          #FEFCFF;
+  --color-texto:          #1A1A2E;
+
+  /* Tipografía */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Espaciados */
+  --max-width: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+
+/* ─── Reset & base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+button { font-family: var(--font-body); }
+
+/* ─── Layout ───────────────────────────────────────────────────────────────── */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content { flex: 1; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ─── Utilidades ───────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Botones globales */
+.btn-primary {
+  background: var(--color-violeta);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  line-height: 1.4;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-violeta-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 47, 201, 0.3);
+}
+
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-violeta);
+  border: 2px solid var(--color-violeta);
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  background: var(--color-violeta);
+  color: #fff;
+}
+
+.btn-sm { padding: 0.4rem 1rem; font-size: 0.8rem; }
+
+/* Paginación compartida */
+.pag-btn {
+  background: var(--color-violeta);
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.2s, transform 0.2s;
+}
+.pag-btn:hover:not(:disabled) { background: var(--color-violeta-oscuro); transform: translateY(-1px); }
+.pag-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.pag-info { font-size: 0.88rem; color: #999; }
+
+/* ─── Skeleton shimmer ─────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Accesibilidad: focus visible ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--color-naranja);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Scrollbar custom (solo WebKit) ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-violeta-claro); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-violeta);
+  border-radius: 4px;
+}

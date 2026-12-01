@@ -1,0 +1,126 @@
+/* src/pages/SearchPage.css */
+.search-page {
+  padding: 2.5rem 1rem 4rem;
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+.search-page__header {
+  margin-bottom: 2rem;
+}
+
+.search-page__titulo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-violeta-oscuro);
+  margin: 0 0 0.25rem;
+}
+
+.search-page__titulo em {
+  color: var(--color-naranja);
+  font-style: normal;
+}
+
+.search-page__total {
+  font-size: 0.9rem;
+  color: #999;
+  margin: 0;
+}
+
+/* ─── Filtros ──────────────────────────────────────────────── */
+.search-filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 2rem;
+  background: #faf5ff;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+}
+
+.search-filters__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-filters__input,
+.search-filters__select {
+  padding: 0.55rem 1rem;
+  border: 2px solid #e8d5f7;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  background: #fff;
+  transition: border-color 0.2s;
+  min-width: 180px;
+}
+
+.search-filters__input:focus,
+.search-filters__select:focus {
+  outline: none;
+  border-color: var(--color-violeta);
+}
+
+.search-filters__clear {
+  align-self: center;
+}
+
+/* ─── Grid ─────────────────────────────────────────────────── */
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+/* ─── Empty state ──────────────────────────────────────────── */
+.search-empty {
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.search-empty p {
+  color: #888;
+  font-size: 1rem;
+  margin: 0.25rem 0;
+}
+
+.search-empty__hint {
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+/* ─── Paginación ───────────────────────────────────────────── */
+.search-pag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* ─── Skeleton ─────────────────────────────────────────────── */
+.article-card-skeleton {
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #f0e7ff 25%, #f8f0ff 50%, #f0e7ff 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (max-width: 600px) {
+  .search-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filters__input,
+  .search-filters__select {
+    min-width: unset;
+    width: 100%;
+  }
+}

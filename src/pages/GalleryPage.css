@@ -1,0 +1,393 @@
+/* src/pages/GalleryPage.css */
+
+/* ── Encabezado ─────────────────────────────────────────────── */
+.gallery-page {
+  padding-bottom: 5rem;
+  min-height: 80vh;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.gallery-header__titulo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--color-violeta-oscuro);
+  margin: 0 0 0.25rem;
+}
+
+.gallery-header__desc {
+  color: #777;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.gallery-header__total {
+  color: var(--color-naranja);
+  font-weight: 600;
+}
+
+/* ── Filtros ────────────────────────────────────────────────── */
+.gallery-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.gallery-filter-btn {
+  background: transparent;
+  border: 2px solid #e8d5f7;
+  color: #888;
+  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.gallery-filter-btn:hover {
+  border-color: var(--color-violeta);
+  color: var(--color-violeta);
+}
+
+.gallery-filter-btn.active {
+  background: var(--color-violeta);
+  border-color: var(--color-violeta);
+  color: #fff;
+}
+
+/* ── Grid tipo Pinterest — CSS Columns ──────────────────────── */
+.gallery-grid {
+  columns: 4 220px;   /* máximo 4 columnas, mínimo 220px c/u */
+  column-gap: 1rem;
+}
+
+/* ── Tarjeta ────────────────────────────────────────────────── */
+.gallery-card {
+  break-inside: avoid;       /* que no se parta entre columnas */
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(139, 47, 201, 0.07);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: inline-block;     /* necesario para CSS columns */
+  width: 100%;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(139, 47, 201, 0.18);
+}
+
+.gallery-card:focus-visible {
+  outline: 3px solid var(--color-naranja);
+  outline-offset: 2px;
+}
+
+/* Imagen */
+.gallery-card__img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-card__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-card:hover .gallery-card__img {
+  transform: scale(1.04);
+}
+
+.gallery-card__placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #f0e7ff, #fde9d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--color-violeta);
+}
+
+/* Overlay al hover */
+.gallery-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 47, 201, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s;
+}
+
+.gallery-card:hover .gallery-card__overlay {
+  background: rgba(139, 47, 201, 0.45);
+}
+
+.gallery-card__zoom {
+  color: #fff;
+  font-size: 2rem;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.gallery-card:hover .gallery-card__zoom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Badge video */
+.gallery-card__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+}
+
+/* Título del artículo */
+.gallery-card__titulo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  margin: 0;
+  padding: 0.6rem 0.75rem 0.7rem;
+  line-height: 1.35;
+  border-top: 1px solid #f5eeff;
+  background: #fff;
+
+  /* Limitar a 2 líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Skeletons ──────────────────────────────────────────────── */
+.gallery-skeleton {
+  break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  height: var(--h, 200px);
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #f0e7ff 25%, #f8f0ff 50%, #f0e7ff 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Empty / Error ──────────────────────────────────────────── */
+.gallery-empty,
+.gallery-error {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #999;
+}
+
+.gallery-empty p { margin: 0.3rem 0; font-size: 0.95rem; }
+.gallery-error p { color: #c53030; margin-bottom: 1rem; }
+
+/* ── Infinite scroll loader ─────────────────────────────────── */
+.gallery-loader {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.gallery-loader__spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e8d5f7;
+  border-top-color: var(--color-violeta);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   LIGHTBOX
+   ════════════════════════════════════════════════════════════ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10, 0, 20, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lightbox__inner {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  animation: scaleIn 0.2s ease;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Cerrar */
+.lightbox__close {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  background: rgba(255,255,255,.15);
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10;
+}
+.lightbox__close:hover { background: rgba(255,255,255,.3); }
+
+/* Media */
+.lightbox__media {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 75vh;
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 16px;
+}
+
+.lightbox__video {
+  width: 100%;
+  max-height: 75vh;
+  border-radius: 16px;
+}
+
+.lightbox__iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+  border-radius: 16px;
+}
+
+/* Info */
+.lightbox__info {
+  text-align: center;
+  color: rgba(255,255,255,.9);
+}
+
+.lightbox__articulo-titulo {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem;
+  color: #fff;
+}
+
+.lightbox__media-titulo {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,.6);
+  margin: 0 0 0.5rem;
+}
+
+.lightbox__link {
+  color: var(--color-naranja-claro);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.lightbox__link:hover { color: var(--color-naranja); }
+
+/* Navegación prev/next */
+.lightbox__nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,.2);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+.lightbox__nav:hover { background: rgba(255,255,255,.25); }
+.lightbox__nav--prev { left:  1rem; }
+.lightbox__nav--next { right: 1rem; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .gallery-grid { columns: 3 180px; }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid    { columns: 2 150px; column-gap: 0.6rem; }
+  .gallery-header  { flex-direction: column; align-items: flex-start; }
+  .lightbox__nav   { display: none; }          /* swipe en móvil sería ideal */
+  .lightbox__close { top: -2rem; right: -0.25rem; }
+}
+
+@media (max-width: 360px) {
+  .gallery-grid { columns: 1; }
+}
